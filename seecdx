@@ -1,0 +1,27 @@
+
+
+students = {
+    "101": {"name": 'Alice', "age": 20, "marks": 85},
+    "102": {"name": 'Bob', "age": 22, "marks": 78},
+}
+
+new_student =input('Enter new student: ')
+name =input('Enter student name: ').upper()
+age =input('Enter age of the student: ')
+marks =input('Enter student marks')
+
+students[new_student] = {"name": name, "age": age, "marks": marks}
+print('Student added successfully')
+
+update_student =input('Enter student ID to update marks: ')
+if update_student in students:
+  new_marks =int(input('Enter new marks: '))
+  students[update_student]["marks"] = new_marks
+  print('Marks updated')
+
+else:
+  print('Student ID not fpund')
+
+print("==All Students==")
+for id, info in students.items():
+  print(f'ID: {id} Name: {info['name']} Age: {info['age']} Marks: {info['marks']}' )
